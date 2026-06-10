@@ -1,0 +1,154 @@
+    1  pwd
+    2  cd 
+    3  cd Escritorio
+    4  cd Desktop/
+    5  mkdir bigdata_pipeline_project
+    6  cd bigdata_pipeline_project/
+    7  mkdir data, etl, pipelines, notebooks, src, config, schemas, logs, tests, outbuts
+    8  cd data
+    9  mkdir raw processed archive
+   10  cd raw
+   11  mkdir streaming batch
+   12  cd ..
+   13  mkdir processed/bronze processed/silver processed/gold
+   14  cd ..
+   15  cd ..
+   16  mkdir data data/raw data/processed
+   17  cd Desktop/
+   18  mkdir bigdata_pipeline_project
+   19  mkdir bigdata_pipeline_project/data bigdata_pipeline_project/etl bigdata_pipeline_project/pipelines bigdata_pipeline_project/notebooks bigdata_pipeline_project/src bigdata_pipeline_project/config bigdata_pipeline_project/schemas bigdata_pipeline_project/logs bigdata_pipeline_project/tests bigdata_pipeline_project/outputs
+   20  mkdir bigdata_pipeline_project/data/raw bigdata_pipeline_project/data/processed bigdata_pipeline_project/data/archive
+   21  mkdir bigdata_pipeline_project/etl/extract bigdata_pipeline_project/etl/transform bigdata_pipeline_project/load
+   22  mkdir bigdata_pipeline_project/pipelines/airflow bigdata_pipeline_project/pipelines/spark
+   23  mkdir bigdata_pipeline_project/src/ingestion bigdata_pipeline_project/src/quality bigdata_pipeline_project/src/utils
+   24  mkdir bigdata_pipeline_project/data/raw/streaming bigdata_pipeline_project/data/raw/batch
+   25  mkdir bigdata_pipeline_project/data/processed/bronze bigdata_pipeline_project/data/processed/silver bigdata_pipeline_project/data/processed/gold
+   26  cd bigdata_pipeline_project/
+   27  tree
+   28  ls -R
+   29  mv load etl/
+   30  echo # Big Data Pipeline Project - Data Engineering > README.md
+   31  touch README.md
+   32  ls
+   33  cat README.md 
+   34  nano README.md 
+   35  echo # Big Data Pipeline Project - Data Engineering > README.md
+   36  cat README.md 
+   37  nano README.md 
+   38  cat README.md
+   39  cat requirements.txt
+   40  touch requirements.txt
+   41  echo pyspark, apache-airflow, kafka-python, pandas, pyarrow >> requirements.txt 
+   42  cat requirements.txt 
+   43  mkdir .gitignore .gitignore/.pyc .gitignore/__pycache__ .gitignore/logs .gitignore/.log
+   44  cd .gitignore/
+   45  ls
+   46  cd ..
+   47  cd config/
+   48  touch database.yaml spark.conf
+   49  ls
+   50  cd ..
+   51  touch data/raw/batch/sales_2024_Q1.csv data/raw/batch/sales_2024_Q2.csv data/raw/batch/customers.json
+   52  ls data/raw/batch
+   53  touch data/raw/streaming/events_01.json data/raw/streaming/events_02.json
+   54  ls data/raw/streaming/
+   55  touch logs/pipeline_2024-01-15.log logs/pipeline_2024-02-20.log
+   56  ls logs/
+   57  nano logs/pipeline_2024-01-15.log
+   58  cat logs/pipeline_2024-01-15.log
+   59  find -name ".csv"
+   60  find -name "*.csv"
+   61* find   "*.json"
+   62  grep -r "*.log"
+   63  grep -name "*.log"
+   64  grep -r "data"
+   65  cp data/raw/batch/sales_2024_Q1.csv data/processed/bronze/
+   66  ls data/processed/bronze/
+   67  cp data/processed/bronze/sales_2024_Q1.csv data/processed/silver/sales_2024_Q1_validated.csv
+   68  ls data/processed/silver/
+   69  cp data/raw/streaming/*.csv data/archive/
+   70  cp data/raw/streaming/*.json data/archive/
+   71  ls data/archive/
+   72  ls data/processed/bronze/
+   73  ls data/processed/silver/
+   74  ls data/archive/
+   75  history >> history.txt
+   76  git init
+   77  git add .
+   78  git commit -m "Initial commit: Big Data project structure"
+   79  git config --global user.email "ethanmaciast19@gmail.com"
+   80  git config --global user.name "Ethan"
+   81  git commit -m "Initial commit: Big Data project structure"
+   82  git history
+   83  history
+   84  git remote add origin https://github.com/ethaan19/bigdata-pipeline-project-git
+   85  git branch -M master
+   86  git push -M master
+   87  git push -u origin master
+   88  git remote add origin https://github.com/ethaan19/bigdata-pipeline-project.git
+   89  git remote add origin https://github.com/ethaan19/bigdata-pipeline-project.gi
+   90  git remote add origin https://github.com/ethaan19/bigdata-pipeline-project.git
+   91  git push -u origin master
+   92  git remote add origin https://github.com/ethaan19/bigdata-pipeline-project.git
+   93  git remote remove origin
+   94  git remote add origin https://github.com/ethaan19/bigdata-pipeline-project.git
+   95  git branch -M main
+   96  git push -u origin main
+   97  git branch feature/documentation
+   98  git checkout feature/documentation
+   99  git add CONTRIBUTING.md
+  100  touch CONTRIBUTING.md
+  101  echo # Contributing Guidelines >> CONTRIBUTING.md
+  102  git commit -m "Add documentation"
+  103  git push -u origin feature/documentation 
+  104  git add CONTRIBUTING.md 
+  105  git add .
+  106  rm .gitignore
+  107  rm -r .gitignore
+  108  touch .gitignore
+  109  echo .pyc, __pycache__/, logs/, .log >> .gitignore
+  110  cat .gitignore
+  111  rm .gitignore 
+  112  git branch main
+  113  git checkout main
+  114  touch .gitignore
+  115  echo .pyc, __pycache__/, logs/, .log >> .gitignore
+  116  git add .gitignore
+  117  git push -u origin main
+  118  git commit -m "Gitignore"
+  119  git add .gitignore
+  120  git push -u origin main
+  121  git commit -m "Add documentation"
+  122  git add .
+  123  git push -u origin main
+  124* git remote remove
+  125  git remote remove origin
+  126  git branch -D feature/documentation 
+  127  git add .
+  128  git commit -m "Add documentation"
+  129  git remote add origin https://github.com/ethaan19/bigdata-pipeline-project.git
+  130  git push -u origin main
+  131  git branch feature/documentation
+  132  git checkout feature/documentation 
+  133  touch CONTRIBUTING.md
+  134  echo # Contributing Guidelines >> CONTRIBUTING.md 
+  135  echo ## Version: 1.0.0 >> README.md
+  136  cat README.md 
+  137  nano README.md 
+  138  cat README.md 
+  139  git commit -m "Add documentation"
+  140  git add CONTRIBUTING.md 
+  141  git add README.md 
+  142  git commit -m "Add documentation"
+  143  git push -u origin feature/documentation 
+  144  git branch -D feature/documentation 
+  145  git branch main
+  146  git checkout main
+  147  git branch -D feature/documentation 
+  148  git fetch origin main
+  149  git log
+  150  cat README.md 
+  151  git pull origin main
+  152  git log
+  153  cat README.md
+  154  history >> history_gitbash.txt
