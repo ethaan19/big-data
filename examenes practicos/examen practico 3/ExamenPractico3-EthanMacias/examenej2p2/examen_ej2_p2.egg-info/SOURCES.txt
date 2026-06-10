@@ -1,0 +1,11 @@
+setup.py
+examen_ej2_p2.egg-info/PKG-INFO
+examen_ej2_p2.egg-info/SOURCES.txt
+examen_ej2_p2.egg-info/dependency_links.txt
+examen_ej2_p2.egg-info/top_level.txt
+paquete/__init__.py
+paquete/subpaquete/__init__.py
+paquete/subpaquete/modulo1.py
+paquete/subpaquete/modulo2.py
+paquete/subpaquete/modulo3.py
+paquete/subpaquete/modulo4.py

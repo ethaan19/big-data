@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: examen_ej2_p1
+Version: 0.1
+Summary: Paquete ejercicio 2 - parte 1
+Home-page: http://www.mrnobody.net
+Author: Mister Nobody
+Author-email: nobody@empty.com
+Dynamic: author
+Dynamic: author-email
+Dynamic: home-page
+Dynamic: summary

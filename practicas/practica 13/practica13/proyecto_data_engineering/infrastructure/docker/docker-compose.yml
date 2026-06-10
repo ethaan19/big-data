@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  data-engineering:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - ENV=dev
+    ports:
+      - "8000:8000"

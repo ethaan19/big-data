@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las 7 Capas de la Arquitectura de Datos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .intro {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .layer {
+            margin-bottom: 50px;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 15px;
+            border: 2px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .layer:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .layer-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .layer-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .layer-title {
+            flex-grow: 1;
+        }
+        
+        .layer-title h2 {
+            color: #2d3748;
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+        
+        .layer-title h3 {
+            color: #718096;
+            font-size: 1.2em;
+            font-weight: normal;
+        }
+        
+        .layer-content p {
+            color: #4a5568;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+        
+        .layer-content ul {
+            color: #4a5568;
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .layer-content li {
+            margin-bottom: 8px;
+        }
+        
+        .diagram {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .architecture-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .stack-layer {
+            padding: 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .layer1 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .layer2 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .layer3 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .layer4 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .layer5 { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .layer6 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #2d3748; }
+        .layer7 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: #2d3748; }
+        
+        .flow-arrow {
+            text-align: center;
+            color: #667eea;
+            font-size: 1.5em;
+            margin: 5px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+        
+        td {
+            padding: 18px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+        }
+        
+        tr:hover {
+            background: #f7fafc;
+        }
+        
+        .role-tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin: 3px;
+            font-size: 0.9em;
+        }
+        
+        .highlight {
+            background: #fef5e7;
+            padding: 20px;
+            border-left: 4px solid #f39c12;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .layer-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .layer-number {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏗️ Las 7 Capas de la Arquitectura de Datos</h1>
+            <p>Fundamentos de la Gestión Moderna de Datos</p>
+        </header>
+        
+        <div class="content">
+            <div class="intro">
+                <h2 style="color: #2d3748; margin-bottom: 15px;">📚 Introducción</h2>
+                <p>La arquitectura de datos moderna se estructura en 7 capas fundamentales que permiten a las organizaciones gestionar eficientemente el ciclo de vida completo de sus datos, desde la captura hasta el consumo y gobierno. Esta arquitectura en capas proporciona:</p>
+                <ul>
+                    <li><strong>Modularidad:</strong> Cada capa tiene responsabilidades específicas</li>
+                    <li><strong>Escalabilidad:</strong> Las capas pueden crecer independientemente</li>
+                    <li><strong>Mantenibilidad:</strong> Facilita la actualización y el mantenimiento</li>
+                    <li><strong>Claridad organizacional:</strong> Define roles y responsabilidades claras</li>
+                </ul>
+            </div>
+            
+            <div class="diagram">
+                <h3 style="color: #2d3748; margin-bottom: 20px;">📊 Diagrama General de la Arquitectura</h3>
+                <div class="architecture-stack">
+                    <div class="stack-layer layer7">7. Gobierno y Seguridad</div>
+                    <div class="flow-arrow">↕</div>
+                    <div class="stack-layer layer6">6. Acceso y Consumo</div>
+                    <div class="flow-arrow">↑</div>
+                    <div class="stack-layer layer5">5. Integración y Modelado</div>
+                    <div class="flow-arrow">↑</div>
+                    <div class="stack-layer layer4">4. Procesamiento de Datos</div>
+                    <div class="flow-arrow">↑</div>
+                    <div class="stack-layer layer3">3. Almacenamiento de Datos</div>
+                    <div class="flow-arrow">↑</div>
+                    <div class="stack-layer layer2">2. Ingesta de Datos</div>
+                    <div class="flow-arrow">↑</div>
+                    <div class="stack-layer layer1">1. Fuentes de Datos</div>
+                </div>
+            </div>
+            
+            <!-- Capa 1 -->
+            <div class="layer">
+                <div class="layer-header">
+                    <div class="layer-number">1</div>
+                    <div class="layer-title">
+                        <h2>Fuentes de Datos</h2>
+                        <h3>Data Sources Layer</h3>
+                    </div>
+                </div>
+                <div class="layer-content">
+                    <p><strong>Descripción:</strong> Esta es la capa base donde se originan todos los datos. Incluye todos los sistemas, aplicaciones y fuentes externas que generan información.</p>
+                    
+                    <p><strong>Componentes principales:</strong></p>
+                    <ul>
+                        <li>Bases de datos transaccionales (OLTP): MySQL, PostgreSQL, Oracle</li>
+                        <li>Aplicaciones empresariales: ERP, CRM, sistemas legados</li>
+                        <li>APIs y servicios web</li>
+                        <li>Archivos y logs de servidores</li>
+                        <li>Dispositivos IoT y sensores</li>
+                        <li>Fuentes externas: redes sociales, proveedores de datos, APIs públicas</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>💡 Punto clave:</strong> Esta capa no se modifica en la arquitectura de datos; simplemente se conecta a ella. El objetivo es identificar y catalogar todas las fuentes disponibles.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Capa 2 -->
+            <div class="layer">
+                <div class="layer-header">
+                    <div class="layer-number">2</div>
+                    <div class="layer-title">
+                        <h2>Ingesta de Datos</h2>
+                        <h3>Data Ingestion Layer</h3>
+                    </div>
+                </div>
+                <div class="layer-content">
+                    <p><strong>Descripción:</strong> Capa responsable de extraer y mover datos desde las fuentes hacia el ecosistema de datos. Maneja tanto datos en tiempo real como por lotes (batch).</p>
+                    
+                    <p><strong>Tipos de ingesta:</strong></p>
+                    <ul>
+                        <li><strong>Batch (lotes):</strong> Carga programada de grandes volúmenes (diaria, semanal)</li>
+                        <li><strong>Streaming (tiempo real):</strong> Flujo continuo de datos</li>
+                        <li><strong>Micro-batch:</strong> Pequeños lotes frecuentes (cada minuto)</li>
+                    </ul>
+                    
+                    <p><strong>Herramientas comunes:</strong></p>
+                    <ul>
+                        <li>Apache Kafka, Apache NiFi (streaming)</li>
+                        <li>Apache Airflow, Luigi (orquestación de batch)</li>
+                        <li>Fivetran, Stitch, Airbyte (ELT platforms)</li>
+                        <li>AWS Glue, Azure Data Factory (cloud native)</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>💡 Punto clave:</strong> La ingesta debe ser robusta, con manejo de errores, reintentos automáticos y capacidad de recuperación ante fallos.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Capa 3 -->
+            <div class="layer">
+                <div class="layer-header">
+                    <div class="layer-number">3</div>
+                    <div class="layer-title">
+                        <h2>Almacenamiento de Datos</h2>
+                        <h3>Data Storage Layer</h3>
+                    </div>
+                </div>
+                <div class="layer-content">
+                    <p><strong>Descripción:</strong> Capa donde se persisten los datos en diferentes formatos y sistemas según su naturaleza y propósito. Es el repositorio central de la arquitectura.</p>
+                    
+                    <p><strong>Tipos de almacenamiento:</strong></p>
+                    <ul>
+                        <li><strong>Data Lake:</strong> Almacenamiento crudo de datos estructurados, semi-estructurados y no estructurados (S3, ADLS, GCS)</li>
+                        <li><strong>Data Warehouse:</strong> Datos estructurados y optimizados para análisis (Snowflake, BigQuery, Redshift)</li>
+                        <li><strong>Data Lakehouse:</strong> Híbrido que combina flexibilidad del lake con estructura del warehouse (Databricks, Delta Lake)</li>
+                        <li><strong>Bases de datos especializadas:</strong> NoSQL, grafos, series temporales</li>
+                    </ul>
+                    
+                    <p><strong>Zonas de almacenamiento típicas:</strong></p>
+                    <ul>
+                        <li><strong>Raw/Bronze:</strong> Datos crudos sin transformar</li>
+                        <li><strong>Refined/Silver:</strong> Datos limpiados y validados</li>
+                        <li><strong>Curated/Gold:</strong> Datos agregados y listos para consumo</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>💡 Punto clave:</strong> La arquitectura moderna tiende hacia soluciones cloud con almacenamiento separado del cómputo para mayor escalabilidad y costos optimizados.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Capa 4 -->
+            <div class="layer">
+                <div class="layer-header">
+                    <div class="layer-number">4</div>
+                    <div class="layer-title">
+                        <h2>Procesamiento de Datos</h2>
+                        <h3>Data Processing Layer</h3>
+                    </div>
+                </div>
+                <div class="layer-content">
+                    <p><strong>Descripción:</strong> Capa donde se ejecutan las transformaciones, limpiezas y enriquecimientos de los datos. Convierte datos crudos en información procesable.</p>
+                    
+                    <p><strong>Tipos de procesamiento:</strong></p>
+                    <ul>
+                        <li><strong>ETL (Extract, Transform, Load):</strong> Transforma antes de cargar</li>
+                        <li><strong>ELT (Extract, Load, Transform):</strong> Carga primero, transforma después (moderno)</li>
+                        <li><strong>Stream processing:</strong> Procesamiento en tiempo real</li>
+                    </ul>
+                    
+                    <p><strong>Operaciones comunes:</strong></p>
+                    <ul>
+                        <li>Limpieza de datos (deduplicación, manejo de nulos)</li>
+                        <li>Transformaciones (agregaciones, cálculos, joins)</li>
+                        <li>Enriquecimiento (añadir contexto desde otras fuentes)</li>
+                        <li>Validación de calidad de datos</li>
+                        <li>Aplicación de reglas de negocio</li>
+                    </ul>
+                    
+                    <p><strong>Tecnologías:</strong></p>
+                    <ul>
+                        <li>Apache Spark, Apache Flink (procesamiento distribuido)</li>
+                        <li>DBT (transformaciones SQL)</li>
+                        <li>Python/Pandas (scripts personalizados)</li>
+                        <li>Stored procedures en el warehouse</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>💡 Punto clave:</strong> El procesamiento debe ser idempotente (ejecutable múltiples veces con el mismo resultado) y reproducible para garantizar la calidad.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Capa 5 -->
+            <div class="layer">
+                <div class="layer-header">
+                    <div class="layer-number">5</div>
+                    <div class="layer-title">
+                        <h2>Integración y Modelado</h2>
+                        <h3>Data Integration & Modeling Layer</h3>
+                    </div>
+                </div>
+                <div class="layer-content">
+                    <p><strong>Descripción:</strong> Capa donde se crean modelos de datos coherentes y se integran datos de múltiples fuentes en estructuras optimizadas para análisis y consumo.</p>
+                    
+                    <p><strong>Actividades principales:</strong></p>
+                    <ul>
+                        <li><strong>Modelado dimensional:</strong> Esquemas estrella y copo de nieve</li>
+                        <li><strong>Data Vault:</strong> Metodología ágil para data warehousing</li>
+                        <li><strong>Master Data Management:</strong> Vista única de entidades críticas (clientes, productos)</li>
+                        <li><strong>Creación de métricas y KPIs:</strong> Definiciones consistentes</li>
+                        <li><strong>Semantic layer:</strong> Capa de abstracción sobre los datos físicos</li>
+                    </ul>
+                    
+                    <p><strong>Conceptos clave:</strong></p>
+                    <ul>
+                        <li>Tablas de hechos (facts) y dimensiones</li>
+                        <li>Slowly Changing Dimensions (SCD)</li>
+                        <li>Granularidad y agregaciones</li>
+                        <li>Linaje de datos (data lineage)</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>💡 Punto clave:</strong> Un buen modelado de datos reduce drásticamente la complejidad de consultas futuras y garantiza consistencia en los análisis.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Capa 6 -->
+            <div class="layer">
+                <div class="layer-header">
+                    <div class="layer-number">6</div>
+                    <div class="layer-title">
+                        <h2>Acceso y Consumo</h2>
+                        <h3>Data Access & Consumption Layer</h3>
+                    </div>
+                </div>
+                <div class="layer-content">
+                    <p><strong>Descripción:</strong> Capa donde los usuarios finales, aplicaciones y sistemas consumen los datos a través de diversas interfaces y herramientas.</p>
+                    
+                    <p><strong>Métodos de consumo:</strong></p>
+                    <ul>
+                        <li><strong>Business Intelligence:</strong> Dashboards y reportes (Tableau, Power BI, Looker)</li>
+                        <li><strong>APIs y servicios:</strong> Acceso programático a datos procesados</li>
+                        <li><strong>Data Science/ML:</strong> Notebooks, modelos predictivos (Jupyter, SageMaker)</li>
+                        <li><strong>Consultas ad-hoc:</strong> SQL directo para análisis exploratorio</li>
+                        <li><strong>Aplicaciones embebidas:</strong> Analytics dentro de productos</li>
+                        <li><strong>Exportaciones y distribución:</strong> Archivos CSV, Excel, PDF</li>
+                    </ul>
+                    
+                    <p><strong>Características importantes:</strong></p>
+                    <ul>
+                        <li>Performance optimizado para consultas</li>
+                        <li>Self-service habilitado para usuarios de negocio</li>
+                        <li>Catálogo de datos para descubrimiento</li>
+                        <li>Diferentes niveles de acceso según roles</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>💡 Punto clave:</strong> Esta capa debe balancear democratización de datos con control y seguridad, permitiendo self-service sin comprometer la gobernanza.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Capa 7 -->
+            <div class="layer">
+                <div class="layer-header">
+                    <div class="layer-number">7</div>
+                    <div class="layer-title">
+                        <h2>Gobierno y Seguridad</h2>
+                        <h3>Data Governance & Security Layer</h3>
+                    </div>
+                </div>
+                <div class="layer-content">
+                    <p><strong>Descripción:</strong> Capa transversal que permea todas las demás, estableciendo políticas, controles y prácticas para garantizar calidad, seguridad, privacidad y cumplimiento normativo.</p>
+                    
+                    <p><strong>Componentes de gobierno:</strong></p>
+                    <ul>
+                        <li><strong>Data Catalog:</strong> Inventario y documentación de activos de datos</li>
+                        <li><strong>Data Quality:</strong> Métricas y validaciones de calidad</li>
+                        <li><strong>Metadata Management:</strong> Gestión de metadatos técnicos y de negocio</li>
+                        <li><strong>Data Lineage:</strong> Trazabilidad de origen a destino</li>
+                        <li><strong>Data Dictionary:</strong> Definiciones y estándares</li>
+                    </ul>
+                    
+                    <p><strong>Componentes de seguridad:</strong></p>
+                    <ul>
+                        <li><strong>Autenticación y autorización:</strong> Control de acceso (RBAC, ABAC)</li>
+                        <li><strong>Encriptación:</strong> En tránsito y en reposo</li>
+                        <li><strong>Enmascaramiento de datos:</strong> Protección de información sensible</li>
+                        <li><strong>Auditoría:</strong> Logs de acceso y modificaciones</li>
+                        <li><strong>Privacidad:</strong> Cumplimiento GDPR, CCPA, etc.</li>
+                        <li><strong>Retención de datos:</strong> Políticas de ciclo de vida</li>
+                    </ul>
+                    
+                    <p><strong>Roles en gobierno:</strong></p>
+                    <ul>
+                        <li>Data Stewards (custodios de dominios específicos)</li>
+                        <li>Data Owners (propietarios de negocio)</li>
+                        <li>Comités de gobierno</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <strong>💡 Punto clave:</strong> El gobierno no debe ser un obstáculo sino un facilitador. Un buen gobierno acelera la confianza y adopción de los datos en la organización.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabla de Roles -->
+            <div style="margin-top: 60px;">
+                <h2 style="color: #2d3748; margin-bottom: 20px; text-align: center;">👥 Roles de Data por Capa</h2>
+                <p style="text-align: center; color: #718096; margin-bottom: 30px;">Esta tabla muestra qué roles profesionales trabajan en cada capa de la arquitectura</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 25%;">Capa</th>
+                            <th style="width: 75%;">Roles Principales</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Fuentes de Datos</strong></td>
+                            <td>
+                                <span class="role-tag">Software Engineers</span>
+                                <span class="role-tag">Backend Developers</span>
+                                <span class="role-tag">Database Administrators</span>
+                                <span class="role-tag">Data Engineers</span>
+                                <br><small style="color: #718096; margin-top: 8px; display: inline-block;">Los data engineers identifican y documentan las fuentes; los desarrolladores las mantienen.</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Ingesta de Datos</strong></td>
+                            <td>
+                                <span class="role-tag">Data Engineers</span>
+                                <span class="role-tag">ETL Developers</span>
+                                <span class="role-tag">Platform Engineers</span>
+                                <br><small style="color: #718096; margin-top: 8px; display: inline-block;">Los data engineers son los responsables principales de construir y mantener los pipelines de ingesta.</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Almacenamiento</strong></td>
+                            <td>
+                                <span class="role-tag">Data Engineers</span>
+                                <span class="role-tag">Data Architects</span>
+                                <span class="role-tag">Cloud Engineers</span>
+                                <span class="role-tag">Database Administrators</span>
+                                <br><small style="color: #718096; margin-top: 8px; display: inline-block;">Los arquitectos diseñan la estrategia; los engineers la implementan y mantienen.</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Procesamiento</strong></td>
+                            <td>
+                                <span class="role-tag">Data Engineers</span>
+                                <span class="role-tag">Analytics Engineers</span>
+                                <span class="role-tag">ETL Developers</span>
+                                <span class="role-tag">Data Scientists</span>
+                                <br><small style="color: #718096; margin-top: 8px; display: inline-block;">Analytics engineers se especializan en transformaciones SQL (DBT); data engineers en procesamiento complejo.</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Integración y Modelado</strong></td>
+                            <td>
+                                <span class="role-tag">Data Architects</span>
+                                <span class="role-tag">Analytics Engineers</span>
+                                <span class="role-tag">Data Modelers</span>
+                                <span class="role-tag">Data Engineers</span>
+                                <span class="role-tag">Business Analysts</span>
+                                <br><small style="color: #718096; margin-top: 8px; display: inline-block;">Los arquitectos diseñan el modelo; analytics engineers lo implementan con input de negocio.</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>6. Acceso y Consumo</strong></td>
+                            <td>
+                                <span class="role-tag">Data Analysts</span>
+                                <span class="role-tag">Business Intelligence Developers</span>
+                                <span class="role-tag">Data Scientists</span>
+                                <span class="role-tag">Analytics Engineers</span>
+                                <span class="role-tag">Business Users</span>
+                                <br><small style="color: #718096; margin-top: 8px; display: inline-block;">Analistas y desarrolladores BI crean visualizaciones; data scientists construyen modelos ML.</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>7. Gobierno y Seguridad</strong></td>
+                            <td>
+                                <span class="role-tag">Data Governance Managers</span>
+                                <span class="role-tag">Data Stewards</span>
+                                <span class="role-tag">Chief Data Officer (CDO)</span>
+                                <span class="role-tag">Data Security Engineers</span>
+                                <span class="role-tag">Compliance Officers</span>
+                                <span class="role-tag">Data Quality Analysts</span>
+                                <br><small style="color: #718096; margin-top: 8px; display: inline-block;">Capa transversal: todos los roles deben seguir las políticas establecidas por el equipo de gobierno.</small>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="highlight" style="margin-top: 30px;">
+                    <h3 style="color: #2d3748; margin-bottom: 10px;">📌 Nota Importante sobre Roles</h3>
+                    <p><strong>Los roles no son siempre exclusivos de una capa.</strong> En la práctica:</p>
+                    <ul style="margin-top: 10px;">
+                        <li>Los <strong>Data Engineers</strong> trabajan en las capas 2-5 principalmente</li>
+                        <li>Los <strong>Data Architects</strong> diseñan estrategias para las capas 3-5</li>
+                        <li>Los <strong>Analytics Engineers</strong> se especializan en las capas 4-6</li>
+                        <li>Los <strong>Data Analysts</strong> trabajan principalmente en la capa 6</li>
+                        <li>Los <strong>Data Scientists</strong> consumen de todas las capas para construir modelos</li>
+                    </ul>
+                    <p style="margin-top: 15px;">En organizaciones más pequeñas, una persona puede cubrir múltiples roles; en organizaciones grandes, estos roles están más especializados y separados.</p>
+                </div>
+            </div>
+            
+            <!-- Conclusión -->
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 15px; margin-top: 50px; text-align: center;">
+                <h2 style="margin-bottom: 20px;">🎯 Conclusiones Clave</h2>
+                <p style="font-size: 1.1em; line-height: 1.8;">
+                    La arquitectura de datos en 7 capas proporciona un framework robusto para gestionar datos de manera escalable y sostenible. Cada capa tiene responsabilidades específicas y trabaja en conjunto para transformar datos crudos en insights accionables. El éxito de esta arquitectura depende de la colaboración entre los diferentes roles especializados y de un gobierno de datos efectivo que garantice calidad, seguridad y cumplimiento en toda la organización.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+setup.py
+examen_ej2_p1.egg-info/PKG-INFO
+examen_ej2_p1.egg-info/SOURCES.txt
+examen_ej2_p1.egg-info/dependency_links.txt
+examen_ej2_p1.egg-info/top_level.txt
+paquete/__init__.py
+paquete/adios/__init__.py
+paquete/adios/despedida.py
+paquete/hola/__init__.py
+paquete/hola/saludo.py

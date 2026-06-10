@@ -1,0 +1,6 @@
+flight_id,airline,origin,dest,departure_time
+1,Delta,JFK,LAX,08:00
+2,United,ORD,SFO,09:30
+3,American,ATL,MIA,10:15
+4,Southwest,LAX,SEA,12:00
+5,Alaska,SEA,JFK,14:45

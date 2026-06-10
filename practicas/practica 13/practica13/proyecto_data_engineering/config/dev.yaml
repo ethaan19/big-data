@@ -1,0 +1,10 @@
+database:
+  host: "localhost"
+  port: 5432
+  user: "user"
+  password: "pass"
+  dbname: "dev_db"
+logging:
+  level: "DEBUG"
+etl:
+  batch_size: 1000

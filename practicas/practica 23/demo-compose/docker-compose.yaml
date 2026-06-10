@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:16
+    container_name: demo_db
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo_pass
+      POSTGRES_DB: demo_db
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - red_privada
+
+  api:
+    build: ./api
+    container_name: demo_api
+    environment:
+      DATABASE_URL: postgresql+psycopg2://demo:demo_pass@db:5432/demo_db
+      # Ejemplo de otra variable de entorno:
+      API_TITLE: "Demo API Docker Compose"
+    depends_on:
+      - db
+    networks:
+      - red_privada
+      - red_publica
+
+  web:
+    build: ./web
+    container_name: demo_web
+    depends_on:
+      - api
+    ports:
+      - "8080:80"      # Exponemos Nginx al host
+    networks:
+      - red_publica
+
+volumes:
+  pg_data:
+
+networks:
+  red_privada:
+    driver: bridge
+  red_publica:
+    driver: bridge
